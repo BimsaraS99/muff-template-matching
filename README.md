@@ -1,8 +1,10 @@
 <div align="center">
 
-# MUFF-TM
+# MUFF-TM: Multichannel Feature Fusion Template Matching
 
-### Multichannel Feature Fusion Template Matching
+### Rotation-Invariant, Deformation-Compensated Shape Matching for Point Localization on Flat Objects
+
+<em>From a single template image with marked points, MUFF-TM finds matching objects at any rotation, compensates for stretching, shearing, and bending, rejects non-matching shapes, and outputs the pixel position of each point. No training is required.</em>
 
 Official implementation of the paper<br>
 [**Vision incorporated MUltichannel Feature Fusion Template Matching (MUFF-TM) and real-time sub-pixel coordinate localization for 2D textile surface in ultrasonic tacking systems**](https://doi.org/10.1016/j.rineng.2026.111491)<br>
@@ -38,10 +40,6 @@ Seong Tak Woo<sup>6,*</sup>
 [[`Getting Started`](#getting-started)]
 [[`Method`](#method)]
 [[`BibTeX`](#citing-muff-tm)]
-
-<b>Rotation-Invariant, Deformation-Compensated Shape Matching for Point Localization on Flat Objects</b>
-
-<em>From a single template image with marked points, MUFF-TM finds matching objects at any rotation, compensates for stretching, shearing, and bending, rejects non-matching shapes, and outputs the pixel position of each point. No training is required.</em>
 
 <img src="assets/synthetic_examples.jpg" width="95%" alt="Three examples: a template with numbered points, an input image with rotated and deformed pieces, and the MUFF-TM output with the same numbered points">
 
