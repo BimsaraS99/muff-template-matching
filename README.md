@@ -39,6 +39,12 @@ Seong Tak Woo<sup>6,*</sup>
 [[`Method`](#method)]
 [[`BibTeX`](#citing-muff-tm)]
 
+<img src="assets/synthetic_examples.jpg" width="95%" alt="Three examples: a template with numbered tacking points, an input image with rotated and deformed pieces, and the MUFF-TM output with the same numbered points">
+
+<em>MUFF-TM on synthetic examples. (a) Template with user-defined tacking points. (b) Input image with rotated pieces and a 15% shape change.<br>(c) Output. Each numbered point is localized on the matching pieces, and other shapes are rejected. Pieces must not touch each other.<br>Points are computed by the code in this repository. Numbers and boxes are added for display.</em>
+
+<br>
+
 <img src="assets/detection_result.jpg" width="62%" alt="Input image with two fabric pieces and one unrelated object, and the output with localized tacking points">
 
 <em>(a) Input image. (b) Output. Tacking points are localized on both fabric pieces, and the unrelated object is rejected.</em>
@@ -278,7 +284,7 @@ The code is released under the [MIT License](LICENSE).
 
 The desktop application (`main.py`) depends on PyQt5, which is licensed separately under GPL v3 or a commercial license. If you distribute the application bundled with PyQt5, for example as an `.exe`, you must also comply with that license. The algorithm files do not depend on PyQt5.
 
-The images in [`assets/`](assets), except `home_screen.png`, are Figures 1, 3, 5, 6, 8, and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
+The images in [`assets/`](assets), except `home_screen.png` and `synthetic_examples.jpg`, are Figures 1, 3, 5, 6, 8, and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
 
 ## Acknowledgements
 
