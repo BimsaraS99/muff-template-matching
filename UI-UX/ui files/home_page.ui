@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>680</width>
-    <height>292</height>
+    <width>1024</width>
+    <height>451</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -49,8 +49,8 @@
        <property name="geometry">
         <rect>
          <x>0</x>
-         <y>0</y>
-         <width>661</width>
+         <y>20</y>
+         <width>1001</width>
          <height>101</height>
         </rect>
        </property>
@@ -64,7 +64,7 @@
         <string notr="true">color:rgb(255, 120, 255);</string>
        </property>
        <property name="text">
-        <string>&lt;strong&gt;MAS&lt;/strong&gt; Linea Aqua</string>
+        <string>&lt;strong&gt;MUFF&lt;/strong&gt;-TM</string>
        </property>
        <property name="alignment">
         <set>Qt::AlignCenter</set>
@@ -74,8 +74,8 @@
        <property name="geometry">
         <rect>
          <x>0</x>
-         <y>80</y>
-         <width>661</width>
+         <y>120</y>
+         <width>1001</width>
          <height>31</height>
         </rect>
        </property>
@@ -98,10 +98,10 @@
       <widget class="QPushButton" name="newStyle">
        <property name="geometry">
         <rect>
-         <x>90</x>
-         <y>170</y>
-         <width>231</width>
-         <height>41</height>
+         <x>140</x>
+         <y>200</y>
+         <width>736</width>
+         <height>61</height>
         </rect>
        </property>
        <property name="font">
@@ -112,20 +112,23 @@
          <bold>true</bold>
         </font>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {
     background-color: rgb(255, 170, 255);
     color: #333333;
-    border-radius: 20px;
+    border-radius: 27px;
     border: none;
     padding: 10px 20px;
-    font-size: 17px;
+    font-size: 25px;
 	cursor: pointer;
 }
 
 QPushButton:hover {
     background-color: rgb(255, 120, 255);
-	font-size: 18px;
+	font-size: 27px;
 }
 
 QPushButton:pressed {
@@ -140,10 +143,10 @@ QPushButton:pressed {
       <widget class="QPushButton" name="oldStyle">
        <property name="geometry">
         <rect>
-         <x>350</x>
-         <y>170</y>
-         <width>231</width>
-         <height>41</height>
+         <x>140</x>
+         <y>300</y>
+         <width>736</width>
+         <height>61</height>
         </rect>
        </property>
        <property name="font">
@@ -154,20 +157,23 @@ QPushButton:pressed {
          <bold>true</bold>
         </font>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {
     background-color: rgb(255, 170, 255);
     color: #333333;
-    border-radius: 20px;
+    border-radius: 27px;
     border: none;
     padding: 10px 20px;
-    font-size: 17px;
+    font-size: 25px;
 	transition: background-colo 0.2s ease-in-out;
 }
 
 QPushButton:hover {
     background-color: rgb(255, 120, 255);
-	font-size: 18px;
+	font-size:  27px;
 }
 
 QPushButton:pressed {
@@ -182,10 +188,10 @@ QPushButton:pressed {
       <widget class="QLabel" name="label_3">
        <property name="geometry">
         <rect>
-         <x>470</x>
-         <y>250</y>
-         <width>181</width>
-         <height>16</height>
+         <x>760</x>
+         <y>390</y>
+         <width>231</width>
+         <height>31</height>
         </rect>
        </property>
        <property name="font">
@@ -200,7 +206,7 @@ QPushButton:pressed {
         <string notr="true">color:rgb(128, 128, 128);</string>
        </property>
        <property name="text">
-        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Created&lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;: Linea Aqua R &amp;amp; D Team&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:7pt; font-style:italic;&quot;&gt;Created: K. A. D. B. SANDARUWAN&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
        <property name="alignment">
         <set>Qt::AlignCenter</set>
@@ -209,7 +215,7 @@ QPushButton:pressed {
       <widget class="QPushButton" name="quit">
        <property name="geometry">
         <rect>
-         <x>610</x>
+         <x>950</x>
          <y>0</y>
          <width>51</width>
          <height>41</height>
@@ -222,6 +228,9 @@ QPushButton:pressed {
          <weight>75</weight>
          <bold>true</bold>
         </font>
+       </property>
+       <property name="cursor">
+        <cursorShape>ClosedHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton {
