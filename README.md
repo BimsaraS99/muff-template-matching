@@ -2,7 +2,7 @@
 
 # MUFF-TM
 
-### Multichannel Feature Fusion Template Matching for Textiles
+### Multichannel Feature Fusion Template Matching
 
 Official implementation of the paper<br>
 [**Vision incorporated MUltichannel Feature Fusion Template Matching (MUFF-TM) and real-time sub-pixel coordinate localization for 2D textile surface in ultrasonic tacking systems**](https://doi.org/10.1016/j.rineng.2026.111491)<br>
@@ -39,25 +39,31 @@ Seong Tak Woo<sup>6,*</sup>
 [[`Method`](#method)]
 [[`BibTeX`](#citing-muff-tm)]
 
-<img src="assets/synthetic_examples.jpg" width="95%" alt="Three examples: a template with numbered tacking points, an input image with rotated and deformed pieces, and the MUFF-TM output with the same numbered points">
+<b>Rotation-Invariant, Deformation-Compensated Shape Matching for Point Localization on Flat Objects</b>
 
-<em>MUFF-TM on synthetic examples. (a) Template with user-defined tacking points. (b) Input image with rotated pieces and a 15% shape change.<br>(c) Output. Each numbered point is localized on the matching pieces, and other shapes are rejected. Pieces must not touch each other.<br>Points are computed by the code in this repository. Numbers and boxes are added for display.</em>
+<em>From a single template image with marked points, MUFF-TM finds matching objects at any rotation, compensates for stretching, shearing, and bending, rejects non-matching shapes, and outputs the pixel position of each point. No training is required.</em>
+
+<img src="assets/synthetic_examples.jpg" width="95%" alt="Three examples: a template with numbered points, an input image with rotated and deformed pieces, and the MUFF-TM output with the same numbered points">
+
+<em>MUFF-TM on synthetic examples. (a) Template with user-defined points. (b) Input image with rotated pieces and a 15% shape change.<br>(c) Output. Each numbered point is localized on the matching pieces, and other shapes are rejected. Pieces must not touch each other.<br>Points are computed by the code in this repository. Numbers and boxes are added for display.</em>
 
 <br>
 
 <img src="assets/detection_result.jpg" width="62%" alt="Input image with two fabric pieces and one unrelated object, and the output with localized tacking points">
 
-<em>(a) Input image. (b) Output. Tacking points are localized on both fabric pieces, and the unrelated object is rejected.</em>
+<em>(a) Input image. (b) Output. The points are localized on both matching pieces, and the unrelated object is rejected.</em>
 
 </div>
 
 ## Overview
 
-**MUltichannel Feature Fusion Template Matching (MUFF-TM)** localizes predefined tacking points on textile pieces in a camera image. Given one template image and a set of user-defined points, it detects the matching pieces, estimates the orientation of each piece, and maps the points onto it. The mapping compensates for local deformation, such as stretching and bending. MUFF-TM matches the shape of the fabric instead of its surface texture and requires no training.
+**MUltichannel Feature Fusion Template Matching (MUFF-TM)** localizes predefined points on flat objects in a camera image. Given one template image and a set of user-defined points, it detects the matching objects, estimates the orientation of each object, and maps the points onto it. The mapping compensates for local deformation, such as stretching and bending. MUFF-TM matches the shape of an object instead of its surface texture and requires no training.
+
+The method can be applied to flat objects with a clear outline. The paper applies it to fabric pieces in ultrasonic tacking, and all reported results are for fabric.
 
 - **Training-free.** A template is built from a single image. No dataset, annotation, or GPU is required.
-- **Texture-independent.** Matching uses a binary shape mask. Plain, patterned, and textured fabrics are processed in the same way.
-- **Multi-instance.** Multiple pieces are detected in one image, and other shapes are rejected.
+- **Texture-independent.** Matching uses a binary shape mask. Plain, patterned, and textured surfaces are processed in the same way.
+- **Multi-instance.** Multiple objects are detected in one image, and other shapes are rejected.
 - **Deformation-compensated.** Each point is mapped relative to its nearest matched reference point, not by a global rotation alone.
 
 We provide the algorithm and a desktop application for creating templates and localizing points.
@@ -72,7 +78,7 @@ Temporary stitches are essential in apparel manufacturing as they temporarily se
 <p align="center">
   <img src="assets/system_overview.jpg" width="85%" alt="Manual tacking, the MUFF-TM algorithm, and the automated tacking machine">
   <br>
-  <em>System overview. (a–c) Manual ultrasonic tacking. (d) The MUFF-TM algorithm. (e–g) The automated tacking machine.<br>This repository contains (d) and its user interface. Camera-to-robot mapping and machine control are not included.</em>
+  <em>Application in the paper: ultrasonic tacking. (a–c) Manual tacking. (d) The MUFF-TM algorithm. (e–g) The automated tacking machine.<br>This repository contains (d) and its user interface. Camera-to-robot mapping and machine control are not included.</em>
 </p>
 
 ## Updates
@@ -166,19 +172,19 @@ python main.py
   <img src="assets/home_screen.png" width="60%" alt="MUFF-TM home screen">
 </p>
 
-The workflow has two stages. A template, called a *style* in the application, is created once for each fabric shape. It is then used to localize the tacking points on new pieces. The camera should point straight down and stay at the same height in both stages. We recommend a plain background with clear contrast to the fabric.
+The workflow has two stages. A template, called a *style* in the application, is created once for each shape. It is then used to localize the points on new objects. The camera should point straight down and stay at the same height in both stages. We recommend a plain background with clear contrast to the object.
 
 ### Template Creation
 
-1. Click **Add New Style**, place the fabric under the camera, and click **CAPTURE IMAGE**.
-2. Set the edge threshold with the slider and click **CHANGE THRESHOLD**. Repeat until the green contour follows the fabric boundary. Values of 200–300 are a good starting point.
+1. Click **Add New Style**, place the object under the camera, and click **CAPTURE IMAGE**.
+2. Set the edge threshold with the slider and click **CHANGE THRESHOLD**. Repeat until the green contour follows the object boundary. Values of 200–300 are a good starting point.
 3. Enter a style name and click **SELECT TAGGING POSITIONS**.
-4. Check the preview and press any key. Click each tacking point on the fabric, then press any key to finish.
+4. Check the preview and press any key. Click each point on the object, then press any key to finish.
 
 ### Point Localization
 
 1. Click **Select Style**, choose a style from the list, and click **CHOOSE STYLE**.
-2. Place one or more pieces under the camera in any orientation. Keep hands out of the camera view.
+2. Place one or more objects under the camera in any orientation. Keep hands out of the camera view.
 3. Click **FIND TAGGING POSITIONS**.
 
 When a match is found, the input image, the annotated image, and `coordinates.txt` are saved to `Data/<run number>/`. Coordinates are given in pixels of the 1280 × 720 image:
@@ -199,10 +205,10 @@ import cv2
 from Output_positions_OOP import output_positions_main_function
 
 image = cv2.imread("table.jpg")
-result, fabrics = output_positions_main_function("my_style", image)
+result, objects = output_positions_main_function("my_style", image)
 
-for number, points in enumerate(fabrics, start=1):
-    print(f"Fabric {number}: {points}")  # [(x, y), ...] in pixels of the 1280 x 720 image
+for number, points in enumerate(objects, start=1):
+    print(f"Object {number}: {points}")  # [(x, y), ...] in pixels of the 1280 x 720 image
 
 cv2.imwrite("result.jpg", result)
 ```
@@ -233,7 +239,7 @@ $$D(\theta) = \sum_{x,y} T(x,y) \oplus R_\theta(x,y), \qquad \beta = \arg\min_\t
   <em>Reference points on (a) the template and (b) a deformed target. C1–C4 are corners. B1 and B2 are diagonal intersections.</em>
 </p>
 
-**5. Coordinate mapping.** Each tacking point is defined relative to its nearest reference point on the template. We reconstruct it from the matched reference point on the target using the law of cosines, then rotate it by $\beta$ to obtain its position in the input image.
+**5. Coordinate mapping.** Each point is defined relative to its nearest reference point on the template. We reconstruct it from the matched reference point on the target using the law of cosines, then rotate it by $\beta$ to obtain its position in the input image.
 
 The implementation is organized as follows:
 
@@ -249,7 +255,7 @@ The implementation is organized as follows:
 
 ## Differences from the Paper
 
-- **Rejection threshold.** We use $\tau = 0.1$ instead of 0.2 to reject circles, squares, and half-size pieces more reliably. To use the value from the paper, change `REJECTION_THRESHOLD` in [`Tacking_Position_Class.py`](Tacking_Position_Class.py).
+- **Rejection threshold.** We use $\tau = 0.1$ instead of 0.2 to reject circles, squares, and half-size objects more reliably. To use the value from the paper, change `REJECTION_THRESHOLD` in [`Tacking_Position_Class.py`](Tacking_Position_Class.py).
 - **Equation 8.** The rejection criterion is implemented as $D / (m \times m) > \tau$.
 - **Equation 14.** The second term is implemented with a positive sign, $y' = f \sin\alpha + (a \sin\gamma)\cos\alpha$.
 - **Robot integration.** The homography to real-world coordinates and the machine control are not included. All outputs are in image pixels.
@@ -257,9 +263,9 @@ The implementation is organized as follows:
 ## Limitations
 
 - The camera height must stay close to the height used for template creation.
-- The localization error increases for points far from any corner and for strongly stretched or wrinkled fabric.
-- A mirrored piece may be accepted as a match.
-- The fabric boundary may not be detected under very low illumination.
+- The localization error increases for points far from any corner and for strongly stretched or wrinkled objects.
+- A mirrored object may be accepted as a match.
+- The object boundary may not be detected under very low illumination.
 
 ## Citing MUFF-TM
 
