@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or the ideas in the paper, please cite the article below."
 title: "MUFF-TM: Multichannel Feature Fusion Template Matching for textiles"
 type: software
-license: GPL-3.0-only
+license: MIT
 repository-code: "https://github.com/BimsaraS99/muff-template-matching"
 keywords:
   - template matching

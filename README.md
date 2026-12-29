@@ -28,7 +28,7 @@ Seong Tak Woo<sup>6,*</sup>
 
 [![Paper](https://img.shields.io/badge/Paper-Results%20in%20Engineering-b31b1b.svg)](https://doi.org/10.1016/j.rineng.2026.111491)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.rineng.2026.111491-blue.svg)](https://doi.org/10.1016/j.rineng.2026.111491)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.11-5C3EE8.svg?logo=opencv&logoColor=white)](https://opencv.org/)
 
@@ -261,7 +261,8 @@ If you use this code or the ideas in the paper, please cite:
 
 ## License
 
-- **Code:** [GNU General Public License v3.0](LICENSE). You may use, change and share it, but if you distribute a version of it, you must share your source code under the same license.
+- **Code:** open source under the [MIT License](LICENSE). You may use, change, share and sell it, as long as you keep the copyright and license notice.
+- **PyQt5:** the desktop app (`main.py`) uses PyQt5, which has its own license (GPL v3 or commercial). If you distribute the app bundled with PyQt5, for example as an `.exe`, you must also follow that license. The algorithm files do not use PyQt5.
 - **Paper figures:** the images in [`assets/`](assets), except `app_home.png`, are Figures 1, 3, 5, 6, 8 and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
 
 ## Acknowledgements
