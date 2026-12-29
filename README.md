@@ -32,28 +32,29 @@ Seong Tak Woo<sup>6,*</sup>
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.11-5C3EE8.svg?logo=opencv&logoColor=white)](https://opencv.org/)
 
-[**Paper**](https://doi.org/10.1016/j.rineng.2026.111491) |
-[**Installation**](#installation) |
-[**Usage**](#usage) |
-[**Results**](#results) |
-[**Citation**](#citation)
+[[`Paper`](https://doi.org/10.1016/j.rineng.2026.111491)]
+[[`Results`](#results)]
+[[`Installation`](#installation)]
+[[`Getting Started`](#getting-started)]
+[[`Method`](#method)]
+[[`BibTeX`](#citing-muff-tm)]
 
-<img src="assets/detection_result.jpg" width="62%" alt="Two fabric pieces found with their tacking points, and one unrelated object rejected">
+<img src="assets/detection_result.jpg" width="62%" alt="Input image with two fabric pieces and one unrelated object, and the output with localized tacking points">
 
-<em>(a) Camera image. (b) MUFF-TM finds both fabric pieces, places every tacking point, and rejects the other object.</em>
+<em>(a) Input image. (b) Output. Tacking points are localized on both fabric pieces, and the unrelated object is rejected.</em>
 
 </div>
 
 ## Overview
 
-MUFF-TM finds fabric pieces in a camera image and marks where each one must be tacked.
-You show it one piece and click the tacking points once. It then finds every matching piece, at any rotation, and moves the points onto it, even when the fabric is slightly stretched or bent.
+**MUltichannel Feature Fusion Template Matching (MUFF-TM)** localizes predefined tacking points on textile pieces in a camera image. Given one template image and a set of user-defined points, it detects the matching pieces, estimates the orientation of each piece, and maps the points onto it. The mapping compensates for local deformation, such as stretching and bending. MUFF-TM matches the shape of the fabric instead of its surface texture and requires no training.
 
-- **No training.** One image of the fabric is enough. No dataset, no labels, no GPU.
-- **Works on the shape, not the print.** Plain, patterned and textured fabrics are handled the same way.
-- **Several pieces at once.** Every matching piece in the image is found, and other objects are rejected.
-- **Handles deformation.** Each point is rebuilt from its nearest matched corner, so it follows the fabric.
-- **Desktop app included.** Add a style, choose it, and get the coordinates.
+- **Training-free.** A template is built from a single image. No dataset, annotation, or GPU is required.
+- **Texture-independent.** Matching uses a binary shape mask. Plain, patterned, and textured fabrics are processed in the same way.
+- **Multi-instance.** Multiple pieces are detected in one image, and other shapes are rejected.
+- **Deformation-compensated.** Each point is mapped relative to its nearest matched reference point, not by a global rotation alone.
+
+We provide the algorithm and a desktop application for creating templates and localizing points.
 
 <details>
 <summary><b>Abstract</b></summary>
@@ -65,32 +66,34 @@ Temporary stitches are essential in apparel manufacturing as they temporarily se
 <p align="center">
   <img src="assets/system_overview.jpg" width="85%" alt="Manual tacking, the MUFF-TM algorithm, and the automated tacking machine">
   <br>
-  <em>The complete system in the paper. This repository contains the vision part (d): the algorithm and its app.<br>Camera-to-robot mapping and machine control are not included.</em>
+  <em>System overview. (a–c) Manual ultrasonic tacking. (d) The MUFF-TM algorithm. (e–g) The automated tacking machine.<br>This repository contains (d) and its user interface. Camera-to-robot mapping and machine control are not included.</em>
 </p>
 
 ## Updates
 
-- **2026/12**: Code updated with the MUFF-TM algorithm and desktop app.
-- **2026/06/10**: The paper is available online in [Results in Engineering](https://doi.org/10.1016/j.rineng.2026.111491) (open access).
+- **[2026/12]** We release an updated implementation of MUFF-TM and its desktop application.
+- **[2026/06/10]** The paper is available online in [Results in Engineering](https://doi.org/10.1016/j.rineng.2026.111491) (open access).
 
 ## Results
 
 > [!NOTE]
-> These are the results published in the paper. The code here is an updated implementation (see [Differences from the paper](#differences-from-the-paper)), and the tables have not been measured again with it.
+> All results are taken from the paper. This repository provides an updated implementation (see [Differences from the Paper](#differences-from-the-paper)), which has not been re-evaluated on these tests.
 
-**Comparison with feature-based methods** (Table 6 of the paper). 220 test images, 1280 × 720. MAE is the mean absolute error in pixels.
+We compare MUFF-TM with SIFT, SURF, and ORB on 220 test images with a resolution of 1280 × 720. The images cover changes in orientation, illumination, number of instances, scale, and deformation. Each cell reports the number of missed points and the mean absolute error (MAE) in pixels. MUFF-TM detects all points, with an MAE of 2.17 to 4.68 px across the five conditions.
 
-| Method | Orientation<br>misses / MAE | Illumination<br>misses / MAE | Multiple pieces<br>misses / MAE | Scale<br>misses / MAE | Deformation<br>misses / MAE | Average<br>detection rate |
+| Method | Orientation<br>misses / MAE | Illumination<br>misses / MAE | Multiple instances<br>misses / MAE | Scale<br>misses / MAE | Deformation<br>misses / MAE | Average<br>detection rate |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: |
 | **MUFF-TM** | **0 / 2.45** | **0 / 2.72** | **0 / 2.74** | **0 / 2.17** | **0 / 4.68** | **100%** |
 | SIFT | 0 / 244.64 | 21 / 187.27 | 96 / 384.88 | 9 / 365.54 | 6 / 168.06 | 75.5% |
 | SURF | 36 / 248.85 | 39 / 244.74 | 99 / 345.90 | 30 / 357.26 | 12 / 278.24 | 48% |
 | ORB | 51 / 339.39 | 63 / 2076.2 | 108 / 414.79 | 48 / 573.35 | 27 / 484.02 | 23.8% |
 
-<details>
-<summary><b>MUFF-TM in every test condition</b> (Table 5 of the paper)</summary>
+<p align="center"><em>Comparison with feature-based methods (Table 6 of the paper).</em></p>
 
-| Condition | Level | Images | Points found | Missed | MAE (px) | RMSE (px) | STD (px) |
+<details>
+<summary><b>Results for each test condition</b> (Table 5 of the paper)</summary>
+
+| Condition | Level | Images | Detected points | Missed points | MAE (px) | RMSE (px) | STD (px) |
 | :-- | :-- | :-: | :-: | :-: | :-: | :-: | :-: |
 | Orientation | 0° | 20 | 60 | 0 | 2.14 | 2.38 | 1.06 |
 | | 30° | 20 | 60 | 0 | 2.29 | 2.52 | 1.04 |
@@ -99,7 +102,7 @@ Temporary stitches are essential in apparel manufacturing as they temporarily se
 | Illumination | 10 lux | 20 | 60 | 0 | 1.94 | 2.19 | 1.02 |
 | | 20 lux | 20 | 60 | 0 | 2.80 | 3.26 | 1.68 |
 | | 30 lux | 20 | 60 | 0 | 3.40 | 5.17 | 3.89 |
-| Multiple pieces | 2 pieces | 9 | 54 | 0 | 2.37 | 2.97 | 1.79 |
+| Multiple instances | 2 pieces | 9 | 54 | 0 | 2.37 | 2.97 | 1.79 |
 | | 3 pieces | 11 | 99 | 0 | 2.96 | 3.94 | 2.59 |
 | Scale | 1.2× | 20 | 60 | 0 | 2.32 | 2.70 | 1.38 |
 | | 0.85× | 20 | 60 | 0 | 2.02 | 2.36 | 1.21 |
@@ -109,19 +112,21 @@ Temporary stitches are essential in apparel manufacturing as they temporarily se
 </details>
 
 <details>
-<summary><b>Side-by-side images</b>: SIFT, ORB, SURF and MUFF-TM</summary>
+<summary><b>Qualitative comparison</b> (Figure 13 of the paper)</summary>
 
 <p align="center">
-  <img src="assets/comparison.jpg" width="70%" alt="SIFT, ORB, SURF and MUFF-TM under deformation, low light, multiple pieces and scaling">
+  <img src="assets/comparison.jpg" width="70%" alt="SIFT, ORB, SURF, and MUFF-TM under deformation, low illumination, multiple instances, and scaling">
+  <br>
+  <em>(1) SIFT. (2) ORB. (3) SURF. (4) MUFF-TM.</em>
 </p>
 
 </details>
 
 <details>
-<summary><b>Fabric types used in the tests</b></summary>
+<summary><b>Fabric categories</b> (Figure 6 of the paper)</summary>
 
 <p align="center">
-  <img src="assets/fabric_samples.jpg" width="50%" alt="Plain, simple patterned, complex patterned and textured fabric samples">
+  <img src="assets/fabric_samples.jpg" width="50%" alt="Plain, simple patterned, complex patterned, and textured fabric samples">
   <br>
   <em>(a) Plain. (b) Simple pattern. (c) Complex pattern. (d) Complex texture.</em>
 </p>
@@ -130,7 +135,7 @@ Temporary stitches are essential in apparel manufacturing as they temporarily se
 
 ## Installation
 
-You need **Windows**, **Python 3.10 or 3.11**, and a USB camera or webcam.
+The code requires Windows, Python 3.10 or 3.11, and a USB camera or webcam. Clone the repository and install the dependencies in a virtual environment:
 
 ```shell
 git clone https://github.com/BimsaraS99/muff-template-matching.git
@@ -141,9 +146,11 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-The app opens **camera 1**, usually an external USB camera. To use a built-in webcam, change `cv2.VideoCapture(1, cv2.CAP_DSHOW)` to `cv2.VideoCapture(0, cv2.CAP_DSHOW)` in both places in [`main.py`](main.py).
+By default, the application uses camera index 1, which is usually an external USB camera. To use a built-in webcam, replace `cv2.VideoCapture(1, cv2.CAP_DSHOW)` with `cv2.VideoCapture(0, cv2.CAP_DSHOW)` in both places in [`main.py`](main.py).
 
-## Usage
+## Getting Started
+
+Start the desktop application with:
 
 ```shell
 python main.py
@@ -153,22 +160,22 @@ python main.py
   <img src="assets/home_screen.png" width="60%" alt="MUFF-TM home screen">
 </p>
 
-Mount the camera so it looks straight down, and keep it at the same height for both steps. Use a plain background that contrasts with the fabric.
+The workflow has two stages. A template, called a *style* in the application, is created once for each fabric shape. It is then used to localize the tacking points on new pieces. The camera should point straight down and stay at the same height in both stages. We recommend a plain background with clear contrast to the fabric.
 
-### 1. Add a style (once per fabric shape)
+### Template Creation
 
 1. Click **Add New Style**, place the fabric under the camera, and click **CAPTURE IMAGE**.
-2. Move the threshold slider (try 200–300 first) and click **CHANGE THRESHOLD** until the green outline follows the fabric edge.
-3. Type a style name and click **SELECT TAGGING POSITIONS**.
+2. Set the edge threshold with the slider and click **CHANGE THRESHOLD**. Repeat until the green contour follows the fabric boundary. Values of 200–300 are a good starting point.
+3. Enter a style name and click **SELECT TAGGING POSITIONS**.
 4. Check the preview and press any key. Click each tacking point on the fabric, then press any key to finish.
 
-### 2. Find the tacking points
+### Point Localization
 
-1. Click **Select Style**, pick the style, and click **CHOOSE STYLE**.
-2. Place one or more pieces under the camera, at any angle, and take your hands out of view.
+1. Click **Select Style**, choose a style from the list, and click **CHOOSE STYLE**.
+2. Place one or more pieces under the camera in any orientation. Keep hands out of the camera view.
 3. Click **FIND TAGGING POSITIONS**.
 
-Each run is saved in `Data/<run number>/`: the camera image, the marked image, and `coordinates.txt` with the points in pixels of the 1280 × 720 image:
+When a match is found, the input image, the annotated image, and `coordinates.txt` are saved to `Data/<run number>/`. Coordinates are given in pixels of the 1280 × 720 image:
 
 ```text
 fabric, point, x, y
@@ -177,9 +184,9 @@ fabric, point, x, y
 1, 3, 487.34, 420.25
 ```
 
-### Use it from Python
+### Python API
 
-With a saved style, you can run the algorithm on any image without the app:
+Once a style is saved, the algorithm can be run on an image without the application:
 
 ```python
 import cv2
@@ -194,57 +201,63 @@ for number, points in enumerate(fabrics, start=1):
 cv2.imwrite("result.jpg", result)
 ```
 
-## How it works
+## Method
 
-**1. Extract the shape.** Scharr edges are computed separately on the red, green and blue channels and joined with a bitwise OR. An edge that is visible in only one channel is still kept. The outline is then filled to give a clean binary shape.
+MUFF-TM processes each input image in five steps.
+
+**1. Shape extraction.** We apply the Scharr operator to the red, green, and blue channels separately and threshold the gradient magnitudes. The three edge maps are combined with a bitwise OR, which preserves edges that are visible in only one channel. The contours are then filled to obtain a binary mask of each object.
 
 <p align="center">
-  <img src="assets/shape_extraction.jpg" width="75%" alt="Shape extraction: colour channels, edge detection, bitwise OR, noise filtering, binary mask">
+  <img src="assets/shape_extraction.jpg" width="75%" alt="Shape extraction pipeline from the input image to the binary mask">
+  <br>
+  <em>Shape extraction. (a) Input image. (b) Color channels. (c) Scharr filters. (d) Edge maps. (e) Bitwise OR. (f) Combined edge map. (g) Binary mask.</em>
 </p>
 
-**2. Find the rotation.** The shape is cropped around its centroid and rotated in 1° steps. The angle $\beta$ with the smallest XOR difference $D$ from the template $T$ is the orientation:
+**2. Orientation estimation.** Each mask is cropped around its centroid to the template size, $m \times m$ pixels, and rotated in 1° steps. The orientation $\beta$ is the angle that minimizes the XOR difference $D$ between the template $T$ and the rotated mask $R_\theta$:
 
 $$D(\theta) = \sum_{x,y} T(x,y) \oplus R_\theta(x,y), \qquad \beta = \arg\min_\theta D(\theta)$$
 
-**3. Reject other objects.** An object is ignored when $D(\beta) / m^2 > \tau$, where $m$ is the side of the template in pixels.
+**3. Shape classification.** An object is rejected if its normalized difference exceeds a threshold, $D(\beta) / m^2 > \tau$.
 
-**4. Match reference points.** Harris corners are matched between the template and the piece. A quadrant without a corner uses the point where its 45° diagonal crosses the outline, so smooth shapes work too.
+**4. Reference point matching.** We detect Harris corners on the template and on the aligned target, and match them by nearest distance. If a quadrant of the template contains no corner, we use the point where its 45° diagonal intersects the shape boundary. This allows the method to handle smooth contours.
 
 <p align="center">
   <img src="assets/reference_points.jpg" width="65%" alt="Corner points C1 to C4 and boundary points B1 and B2 on the template and on a deformed target">
   <br>
-  <em>Matched reference points on (a) the template and (b) a deformed piece. C: corners. B: diagonal points.</em>
+  <em>Reference points on (a) the template and (b) a deformed target. C1–C4 are corners. B1 and B2 are diagonal intersections.</em>
 </p>
 
-**5. Move the tacking points.** Each tacking point is rebuilt from its nearest reference point with the cosine rule, then rotated by $\beta$ back into the camera image.
+**5. Coordinate mapping.** Each tacking point is defined relative to its nearest reference point on the template. We reconstruct it from the matched reference point on the target using the law of cosines, then rotate it by $\beta$ to obtain its position in the input image.
 
-| File | Role |
+The implementation is organized as follows:
+
+| File | Description |
 | :-- | :-- |
-| [`main.py`](main.py) | Desktop app |
+| [`main.py`](main.py) | Desktop application |
 | [`Fabrics_Detection_NEW.py`](Fabrics_Detection_NEW.py) | Shape extraction (step 1) |
-| [`Tacking_Position_Class.py`](Tacking_Position_Class.py) | Rotation search and rejection (steps 2–3) |
-| [`coordinate_adjestment.py`](coordinate_adjestment.py) | Reference points and point mapping (steps 4–5) |
-| [`Input_positions_OOP.py`](Input_positions_OOP.py) | Saves a new style |
-| [`Output_positions_OOP.py`](Output_positions_OOP.py) | Runs the full pipeline on an image |
-| [`Hand_Detection_Model.py`](Hand_Detection_Model.py) | Blocks a run while a hand is in view |
+| [`Tacking_Position_Class.py`](Tacking_Position_Class.py) | Orientation estimation and shape classification (steps 2–3) |
+| [`coordinate_adjestment.py`](coordinate_adjestment.py) | Reference point matching and coordinate mapping (steps 4–5) |
+| [`Input_positions_OOP.py`](Input_positions_OOP.py) | Template creation |
+| [`Output_positions_OOP.py`](Output_positions_OOP.py) | Full pipeline for one image |
+| [`Hand_Detection_Model.py`](Hand_Detection_Model.py) | Hand detection, which blocks a run while a hand is in view |
 
-## Differences from the paper
+## Differences from the Paper
 
-- **Rejection threshold:** $\tau = 0.1$ instead of 0.2, which rejects circles, squares and half-size pieces more reliably. Change `REJECTION_THRESHOLD` in [`Tacking_Position_Class.py`](Tacking_Position_Class.py) to use the paper's value.
-- **Eq. 8** is implemented as $D / (m \times m) > \tau$.
-- **Eq. 14** is implemented with a plus sign: $y' = f \sin\alpha + (a \sin\gamma)\cos\alpha$.
-- **Robot part:** the homography to real-world coordinates and the machine control are not included. The output is in image pixels.
+- **Rejection threshold.** We use $\tau = 0.1$ instead of 0.2 to reject circles, squares, and half-size pieces more reliably. To use the value from the paper, change `REJECTION_THRESHOLD` in [`Tacking_Position_Class.py`](Tacking_Position_Class.py).
+- **Equation 8.** The rejection criterion is implemented as $D / (m \times m) > \tau$.
+- **Equation 14.** The second term is implemented with a positive sign, $y' = f \sin\alpha + (a \sin\gamma)\cos\alpha$.
+- **Robot integration.** The homography to real-world coordinates and the machine control are not included. All outputs are in image pixels.
 
 ## Limitations
 
-- The camera height must stay close to the one used when the style was added.
-- Tacking points far from any corner, and strongly stretched or wrinkled fabric, are less accurate.
-- A mirrored (flipped) piece can still be accepted as a match.
-- In very low light, the fabric edge may not be found.
+- The camera height must stay close to the height used for template creation.
+- The localization error increases for points far from any corner and for strongly stretched or wrinkled fabric.
+- A mirrored piece may be accepted as a match.
+- The fabric boundary may not be detected under very low illumination.
 
-## Citation
+## Citing MUFF-TM
 
-If you use this code or the ideas in the paper, please cite:
+If you use MUFF-TM in your research, please cite:
 
 ```bibtex
 @article{kahandawala2026mufftm,
@@ -261,15 +274,17 @@ If you use this code or the ideas in the paper, please cite:
 
 ## License
 
-- **Code:** open source under the [MIT License](LICENSE). You may use, change, share and sell it, as long as you keep the copyright and license notice.
-- **PyQt5:** the desktop app (`main.py`) uses PyQt5, which has its own license (GPL v3 or commercial). If you distribute the app bundled with PyQt5, for example as an `.exe`, you must also follow that license. The algorithm files do not use PyQt5.
-- **Paper figures:** the images in [`assets/`](assets), except `home_screen.png`, are Figures 1, 3, 5, 6, 8 and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
+The code is released under the [MIT License](LICENSE).
+
+The desktop application (`main.py`) depends on PyQt5, which is licensed separately under GPL v3 or a commercial license. If you distribute the application bundled with PyQt5, for example as an `.exe`, you must also comply with that license. The algorithm files do not depend on PyQt5.
+
+The images in [`assets/`](assets), except `home_screen.png`, are Figures 1, 3, 5, 6, 8, and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
 
 ## Acknowledgements
 
 This work was funded by the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (No. RS-2023-00273459), and partially supported by the Sri Lanka Institute of Information Technology under grants OR/RG/2026/21, OR/RG/2026/02, OR/RG/2026/07 and OR/RG/2026/11.
 
-The code uses [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/), [PyQt5](https://www.riverbankcomputing.com/software/pyqt/) and [MediaPipe](https://github.com/google-ai-edge/mediapipe).
+This project builds on [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/), [PyQt5](https://www.riverbankcomputing.com/software/pyqt/), and [MediaPipe](https://github.com/google-ai-edge/mediapipe).
 
 ## Contact
 
