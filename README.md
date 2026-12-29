@@ -150,7 +150,7 @@ python main.py
 ```
 
 <p align="center">
-  <img src="assets/app_home.png" width="60%" alt="MUFF-TM home screen">
+  <img src="assets/home_screen.png" width="60%" alt="MUFF-TM home screen">
 </p>
 
 Mount the camera so it looks straight down, and keep it at the same height for both steps. Use a plain background that contrasts with the fabric.
@@ -263,7 +263,7 @@ If you use this code or the ideas in the paper, please cite:
 
 - **Code:** open source under the [MIT License](LICENSE). You may use, change, share and sell it, as long as you keep the copyright and license notice.
 - **PyQt5:** the desktop app (`main.py`) uses PyQt5, which has its own license (GPL v3 or commercial). If you distribute the app bundled with PyQt5, for example as an `.exe`, you must also follow that license. The algorithm files do not use PyQt5.
-- **Paper figures:** the images in [`assets/`](assets), except `app_home.png`, are Figures 1, 3, 5, 6, 8 and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
+- **Paper figures:** the images in [`assets/`](assets), except `home_screen.png`, are Figures 1, 3, 5, 6, 8 and 13 of [Kahandawala et al. (2026)](https://doi.org/10.1016/j.rineng.2026.111491), © 2026 The Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped from the article and resized.
 
 ## Acknowledgements
 
