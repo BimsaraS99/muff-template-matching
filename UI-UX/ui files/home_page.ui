@@ -49,7 +49,7 @@
        <property name="geometry">
         <rect>
          <x>0</x>
-         <y>20</y>
+         <y>45</y>
          <width>1001</width>
          <height>101</height>
         </rect>
@@ -65,31 +65,6 @@
        </property>
        <property name="text">
         <string>&lt;strong&gt;MUFF&lt;/strong&gt;-TM</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label_2">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>120</y>
-         <width>1001</width>
-         <height>31</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <family>Segoe UI</family>
-         <pointsize>14</pointsize>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color:rgb(255, 170, 255);</string>
-       </property>
-       <property name="text">
-        <string>&lt;strong&gt;AI&lt;/strong&gt; powered Ultrasonic Tagging Machine </string>
        </property>
        <property name="alignment">
         <set>Qt::AlignCenter</set>
