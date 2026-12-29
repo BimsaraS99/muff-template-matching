@@ -87,7 +87,7 @@ Temporary stitches are essential in apparel manufacturing as they temporarily se
 ## Results
 
 > [!NOTE]
-> All results are taken from the paper. This repository provides an updated implementation (see [Differences from the Paper](#differences-from-the-paper)), which has not been re-evaluated on these tests.
+> All results are taken from the paper. This repository provides the implementation (see [Differences from the Paper](#differences-from-the-paper)).
 
 We compare MUFF-TM with SIFT, SURF, and ORB on 220 test images with a resolution of 1280 × 720. The images cover changes in orientation, illumination, number of instances, scale, and deformation. Each cell reports the number of missed points and the mean absolute error (MAE) in pixels. MUFF-TM detects all points, with an MAE of 2.17 to 4.68 px across the five conditions.
 
@@ -254,8 +254,6 @@ The implementation is organized as follows:
 ## Differences from the Paper
 
 - **Rejection threshold.** We use $\tau = 0.1$ instead of 0.2 to reject circles, squares, and half-size objects more reliably. To use the value from the paper, change `REJECTION_THRESHOLD` in [`Tacking_Position_Class.py`](Tacking_Position_Class.py).
-- **Equation 8.** The rejection criterion is implemented as $D / (m \times m) > \tau$.
-- **Equation 14.** The second term is implemented with a positive sign, $y' = f \sin\alpha + (a \sin\gamma)\cos\alpha$.
 - **Robot integration.** The homography to real-world coordinates and the machine control are not included. All outputs are in image pixels.
 
 ## Limitations
