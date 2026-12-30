@@ -41,9 +41,9 @@ Seong Tak Woo<sup>6,*</sup>
 [[`Method`](#method)]
 [[`BibTeX`](#citing-muff-tm)]
 
-<img src="assets/synthetic_examples.jpg" width="95%" alt="Three examples: a template with numbered points, an input image with rotated and deformed pieces, and the MUFF-TM output with the same numbered points">
+<img src="assets/synthetic_examples.jpg" width="95%" alt="Three templates with numbered points, and the MUFF-TM output on rotated pieces that are stretched, sheared, and bent. The points follow the deformed shape, and a different shape is rejected">
 
-<em>MUFF-TM on synthetic examples. (a) Template with user-defined points. (b) Input image with rotated pieces and a 15% shape change.<br>(c) Output. Each numbered point is localized on the matching pieces, and other shapes are rejected. Pieces must not touch each other.<br>Points are computed by the code in this repository. Numbers and boxes are added for display.</em>
+<em>MUFF-TM on synthetic examples. (a) Template with user-defined points. (b–d) Output on pieces that are rotated and also stretched, sheared, or bent by 15%.<br>The dashed line is the original shape. The points follow the deformed piece, not the dashed line. (e) A different shape is rejected. Pieces must not touch each other.<br>Points are computed by the code in this repository. Numbers, dashed lines, and labels are added for display.</em>
 
 <br>
 
