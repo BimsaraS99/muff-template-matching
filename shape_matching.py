@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
-import Fabrics_Detection_NEW as Fabrics_Detection
-from coordinate_adjestment import adjust_coordinates, rotate_point
+import shape_extraction
+from coordinate_mapping import adjust_coordinates, rotate_point
 
 # tau in Eq. 8. The paper uses 0.2, which also accepts circles, squares and half pieces.
 REJECTION_THRESHOLD = 0.1
@@ -37,15 +37,15 @@ class Tracking_Points_Finder:
 
     def fabric_tracking_positions(self, contour, image_shape):
         """Tacking points in full-image pixels (sub-pixel floats), or None if the shape is rejected."""
-        centroid = Fabrics_Detection.contour_centroid(contour)
+        centroid = shape_extraction.contour_centroid(contour)
         if centroid is None:
             return None
         # D can never be smaller than the missing area, so tiny objects are rejected without the search
         if self.is_rejected(self.template_area - cv2.contourArea(contour)):
             return None
 
-        mask = Fabrics_Detection.contour_mask(contour, image_shape)
-        target = Fabrics_Detection.crop_square(mask, centroid, self.size)
+        mask = shape_extraction.contour_mask(contour, image_shape)
+        target = shape_extraction.crop_square(mask, centroid, self.size)
         beta, difference = self.find_orientation(target)
         if self.is_rejected(difference):
             return None

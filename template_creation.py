@@ -1,7 +1,7 @@
 import os
 import cv2
 import numpy as np
-import Fabrics_Detection_NEW as Fabrics_Detection
+import shape_extraction
 
 CROP_SCALE = 1.2  # crop side = 1.2 x diameter of the smallest enclosing circle (Eq. 1)
 
@@ -15,9 +15,9 @@ def build_template(contour, image_shape):
     """
     _, radius = cv2.minEnclosingCircle(contour)
     size = round(CROP_SCALE * 2 * radius)
-    centroid = Fabrics_Detection.contour_centroid(contour)
-    mask = Fabrics_Detection.contour_mask(contour, image_shape)
-    template = Fabrics_Detection.crop_square(mask, centroid, size) // 255
+    centroid = shape_extraction.contour_centroid(contour)
+    mask = shape_extraction.contour_mask(contour, image_shape)
+    template = shape_extraction.crop_square(mask, centroid, size) // 255
 
     return template, centroid
 
@@ -28,7 +28,7 @@ def input_positions_main_function(img, fabric_name, thresh_value, eroded, dilate
         return False
 
     image = cv2.resize(img, (1280, 720), interpolation=cv2.INTER_LINEAR)
-    thresh_img = Fabrics_Detection.find_largest_contours(image, thresh_value, dilated, eroded)
+    thresh_img = shape_extraction.find_largest_contours(image, thresh_value, dilated, eroded)
     contours, _ = cv2.findContours(thresh_img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     contours = sorted(contours, key=cv2.contourArea, reverse=True)
     fabric = contours[fabric_area_list.index(fabric_area)]  # the object selected in the window
@@ -42,7 +42,7 @@ def input_positions_main_function(img, fabric_name, thresh_value, eroded, dilate
     template, centroid = build_template(fabric, image.shape)
     size = template.shape[0]
     center = size // 2
-    fabric_image = Fabrics_Detection.crop_square(image, centroid, size)
+    fabric_image = shape_extraction.crop_square(image, centroid, size)
 
     os.makedirs(folder)
     np.save(f'{folder}/template.npy', template)

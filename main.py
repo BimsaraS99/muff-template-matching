@@ -5,10 +5,10 @@ from PyQt5.uic import loadUi
 import sys
 import cv2
 import os
-import Input_positions_OOP as Input_positions
-import Output_positions_OOP as Output_positions
-import Fabrics_Detection_NEW as Fabrics_Detection
-import Hand_Detection_Model
+import template_creation
+import point_localization
+import shape_extraction
+import hand_detection
 
 
 class MainWindow(QMainWindow):
@@ -144,7 +144,7 @@ class InputWindow(QMainWindow):
 
     def detect_largest_contour(self):
         image = self.last_frame.copy()
-        threshold_image = Fabrics_Detection.find_largest_contours(
+        threshold_image = shape_extraction.find_largest_contours(
             image, self.threshold_value, self.dilated_value, self.eroded_value)
         contours, _ = cv2.findContours(threshold_image, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         largest = sorted(contours, key=cv2.contourArea, reverse=True)
@@ -167,7 +167,7 @@ class InputWindow(QMainWindow):
         if self.thresh_hold_check:
             if self.save_name.text():
                 text = self.save_name.text()
-                state = Input_positions.input_positions_main_function(
+                state = template_creation.input_positions_main_function(
                     self.last_frame_original,
                     text,  # save_name
                     self.image_processing_steps[2],  # threshold value
@@ -234,7 +234,7 @@ class OutputWindow(QMainWindow):
         self.show_tag_points.clicked.connect(self.show_points)
         self.start_tagging.clicked.connect(self.start_tagging_process)
 
-        self.hand_detection_model = Hand_Detection_Model.HandDetector()
+        self.hand_detection_model = hand_detection.HandDetector()
         self.hand_detected_flag = False
         self.flag_last = False
         self.frame_window = self.findChild(QLabel, 'real_time_images')
@@ -306,7 +306,7 @@ class OutputWindow(QMainWindow):
         self.timer.stop()
         frame = self.last_frame.copy()
         try:
-            result_image, fabrics = Output_positions.output_positions_main_function(self.selected_style, frame)
+            result_image, fabrics = point_localization.output_positions_main_function(self.selected_style, frame)
             if fabrics:
                 self.save_results(frame, result_image, fabrics)
         except Exception as error:

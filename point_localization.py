@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
-from Tacking_Position_Class import Tracking_Points_Finder
-import Fabrics_Detection_NEW as Fabrics_Detection
+from shape_matching import Tracking_Points_Finder
+import shape_extraction
 
 
 def load_style(style_name):
@@ -36,7 +36,7 @@ def output_positions_main_function(style_name, image):
     template, coordinates, filters = load_style(style_name)
     image = cv2.resize(image, (1280, 720), interpolation=cv2.INTER_LINEAR)
 
-    thresh_img = Fabrics_Detection.find_largest_contours(image, filters[0], filters[1], filters[2])
+    thresh_img = shape_extraction.find_largest_contours(image, filters[0], filters[1], filters[2])
     contours, _ = cv2.findContours(thresh_img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
     finder = Tracking_Points_Finder(template, coordinates)

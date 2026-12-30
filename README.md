@@ -200,7 +200,7 @@ Once a style is saved, the algorithm can be run on an image without the applicat
 
 ```python
 import cv2
-from Output_positions_OOP import output_positions_main_function
+from point_localization import output_positions_main_function
 
 image = cv2.imread("table.jpg")
 result, objects = output_positions_main_function("my_style", image)
@@ -244,16 +244,16 @@ The implementation is organized as follows:
 | File | Description |
 | :-- | :-- |
 | [`main.py`](main.py) | Desktop application |
-| [`Fabrics_Detection_NEW.py`](Fabrics_Detection_NEW.py) | Shape extraction (step 1) |
-| [`Tacking_Position_Class.py`](Tacking_Position_Class.py) | Orientation estimation and shape classification (steps 2–3) |
-| [`coordinate_adjestment.py`](coordinate_adjestment.py) | Reference point matching and coordinate mapping (steps 4–5) |
-| [`Input_positions_OOP.py`](Input_positions_OOP.py) | Template creation |
-| [`Output_positions_OOP.py`](Output_positions_OOP.py) | Full pipeline for one image |
-| [`Hand_Detection_Model.py`](Hand_Detection_Model.py) | Hand detection, which blocks a run while a hand is in view |
+| [`shape_extraction.py`](shape_extraction.py) | Shape extraction (step 1) |
+| [`shape_matching.py`](shape_matching.py) | Orientation estimation and shape classification (steps 2–3) |
+| [`coordinate_mapping.py`](coordinate_mapping.py) | Reference point matching and coordinate mapping (steps 4–5) |
+| [`template_creation.py`](template_creation.py) | Template creation |
+| [`point_localization.py`](point_localization.py) | Full pipeline for one image |
+| [`hand_detection.py`](hand_detection.py) | Hand detection, which blocks a run while a hand is in view |
 
 ## Differences from the Paper
 
-- **Rejection threshold.** We use $\tau = 0.1$ instead of 0.2 to reject circles, squares, and half-size objects more reliably. To use the value from the paper, change `REJECTION_THRESHOLD` in [`Tacking_Position_Class.py`](Tacking_Position_Class.py).
+- **Rejection threshold.** We use $\tau = 0.1$ instead of 0.2 to reject circles, squares, and half-size objects more reliably. To use the value from the paper, change `REJECTION_THRESHOLD` in [`shape_matching.py`](shape_matching.py).
 - **Robot integration.** The homography to real-world coordinates and the machine control are not included. All outputs are in image pixels.
 
 ## Limitations
