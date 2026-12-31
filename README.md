@@ -30,7 +30,7 @@ Seong Tak Woo<sup>6,*</sup>
 
 [![Paper](https://img.shields.io/badge/Paper-Results%20in%20Engineering-b31b1b.svg)](https://doi.org/10.1016/j.rineng.2026.111491)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.rineng.2026.111491-blue.svg)](https://doi.org/10.1016/j.rineng.2026.111491)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.11-5C3EE8.svg?logo=opencv&logoColor=white)](https://opencv.org/)
 
@@ -265,7 +265,7 @@ The implementation is organized as follows:
 
 ## Citing MUFF-TM
 
-If you use MUFF-TM in your research, please cite:
+If you use MUFF-TM in your research, please cite the paper, not this repository:
 
 ```bibtex
 @article{kahandawala2026mufftm,
@@ -282,7 +282,9 @@ If you use MUFF-TM in your research, please cite:
 
 ## License
 
-The code is released under the [MIT License](LICENSE).
+Copyright © 2023-2026 The MUFF-TM Authors.
+
+The code is released under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). If you distribute software that includes this code, or let users interact with a modified version of it over a network, you must make the complete source code available to them under the same license.
 
 The desktop application (`main.py`) depends on PyQt5, which is licensed separately under GPL v3 or a commercial license. If you distribute the application bundled with PyQt5, for example as an `.exe`, you must also comply with that license. The algorithm files do not depend on PyQt5.
 
